@@ -1,0 +1,405 @@
+import React, { useState, useEffect } from 'react';
+import { Github, Linkedin, Mail, Phone, ExternalLink, ArrowDown, Code2, Sparkles, Briefcase, Award } from 'lucide-react';
+
+export default function Portfolio() {
+  const [scrollY, setScrollY] = useState(0);
+  const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+      
+      const sections = ['home', 'about', 'experience', 'projects', 'contact'];
+      const current = sections.find(section => {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          return rect.top <= 100 && rect.bottom >= 100;
+        }
+        return false;
+      });
+      if (current) setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="bg-black text-white">
+      {/* Fixed Navigation */}
+      <nav className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="text-2xl font-black">RM.</div>
+          <div className="hidden md:flex gap-8">
+            {['Home', 'About', 'Experience', 'Projects', 'Contact'].map((item) => (
+              <button
+                key={item}
+                onClick={() => scrollToSection(item.toLowerCase())}
+                className={`transition-colors ${
+                  activeSection === item.toLowerCase() 
+                    ? 'text-blue-400' 
+                    : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <div className="flex gap-4">
+            <a href="https://github.com/riya-mishra06" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
+              <Github size={20} />
+            </a>
+            <a href="https://linkedin.com/in/Riya-Mishra06" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
+              <Linkedin size={20} />
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      {/* Scroll Progress Bar */}
+      <div className="fixed top-0 left-0 w-full h-1 bg-white/10 z-50">
+        <div 
+          className="h-full bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 transition-all"
+          style={{ width: `${(scrollY / (document.body.scrollHeight - window.innerHeight)) * 100}%` }}
+        />
+      </div>
+
+      {/* Hero Section */}
+      <section id="home" className="min-h-screen flex items-center justify-center relative px-6 pt-20">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+        </div>
+        
+        <div className="max-w-7xl mx-auto w-full relative z-10">
+          <div className="text-center space-y-8">
+            <div className="inline-block px-6 py-2 border border-blue-400/50 rounded-full">
+              <span className="text-sm tracking-widest text-blue-400">FRONTEND DEVELOPER</span>
+            </div>
+            
+            <h1 className="text-7xl md:text-9xl font-black leading-none">
+              <span className="block">RIYA</span>
+              <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                MISHRA
+              </span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto">
+              Crafting pixel-perfect, responsive web experiences with React, Tailwind & modern JavaScript
+            </p>
+            
+            <div className="flex flex-wrap justify-center gap-4 pt-8">
+              <button
+                onClick={() => scrollToSection('contact')}
+                className="px-8 py-4 bg-white text-black font-bold hover:bg-blue-400 hover:text-white transition-all"
+              >
+                GET IN TOUCH
+              </button>
+              <button
+                onClick={() => scrollToSection('projects')}
+                className="px-8 py-4 border-2 border-white hover:bg-white hover:text-black transition-all font-bold"
+              >
+                VIEW PROJECTS
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <button 
+          onClick={() => scrollToSection('about')}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
+        >
+          <ArrowDown size={32} />
+        </button>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="min-h-screen flex items-center py-20 px-6">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="grid md:grid-cols-2 gap-16 items-start">
+            <div className="space-y-8">
+              <div>
+                <span className="text-sm tracking-widest text-gray-400 uppercase">About Me</span>
+                <h2 className="text-5xl md:text-7xl font-black mt-4 leading-tight">
+                  MY
+                  <br />
+                  <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                    STRENGTHS
+                  </span>
+                </h2>
+              </div>
+
+              <div className="space-y-6">
+                <div className="p-6 bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-white/10">
+                  <h3 className="text-2xl font-bold mb-3 flex items-center gap-2">
+                    <Code2 className="text-blue-400" size={24} />
+                    Creative Problem Solver
+                  </h3>
+                  <p className="text-gray-400">
+                    Transforming complex UI/UX designs into seamless, responsive experiences. Writing clean, maintainable code with reusable components.
+                  </p>
+                </div>
+
+                <div className="p-6 bg-gradient-to-br from-purple-500/10 to-pink-500/10 border border-white/10">
+                  <h3 className="text-2xl font-bold mb-3 flex items-center gap-2">
+                    <Sparkles className="text-purple-400" size={24} />
+                    Performance Focused
+                  </h3>
+                  <p className="text-gray-400">
+                    Optimizing applications with lazy loading, code-splitting, and efficient state management using Redux Toolkit.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-6 bg-white/5 border border-white/10">
+                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                  <Award className="text-yellow-400" size={20} />
+                  Languages
+                </h3>
+                <div className="flex gap-4 text-gray-400">
+                  <span>English</span>
+                  <span>•</span>
+                  <span>Hindi</span>
+                  <span>•</span>
+                  <span>Gujarati</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-bold mb-6">Tech Stack</h3>
+                <div className="grid grid-cols-2 gap-3">
+                  {['React', 'Redux Toolkit', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3', 
+                    'React Router', 'Git & GitHub', 'REST APIs', 'Figma', 'WordPress', 'Firebase'].map((skill, i) => (
+                    <div 
+                      key={i} 
+                      className="p-4 bg-white/5 border border-white/10 hover:border-blue-400 hover:bg-blue-500/10 transition-all text-center"
+                    >
+                      {skill}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h3 className="text-2xl font-bold">Education</h3>
+                <div className="p-6 bg-gradient-to-r from-blue-500/10 to-transparent border-l-4 border-blue-500">
+                  <h4 className="font-bold text-lg">Master of Computer Application</h4>
+                  <p className="text-gray-400">SNDT University • CGPA: 7.4</p>
+                  <p className="text-sm text-gray-500 mt-1">Aug 2023 - Aug 2025</p>
+                </div>
+                <div className="p-6 bg-gradient-to-r from-purple-500/10 to-transparent border-l-4 border-purple-500">
+                  <h4 className="font-bold text-lg">Bachelor of Computer Application</h4>
+                  <p className="text-gray-400">DUIAS • CGPA: 6.4</p>
+                  <p className="text-sm text-gray-500 mt-1">Sep 2019 - Sep 2022</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="min-h-screen flex items-center py-20 px-6 bg-white/5">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="text-center mb-16">
+            <span className="text-sm tracking-widest text-gray-400 uppercase">My Journey</span>
+            <h2 className="text-5xl md:text-7xl font-black mt-4">
+              WORK <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">EXPERIENCE</span>
+            </h2>
+          </div>
+
+          <div className="space-y-8 max-w-5xl mx-auto">
+            <div className="relative p-8 bg-black border border-blue-500/50 hover:border-blue-500 transition-all group">
+              <div className="absolute -top-4 -left-4 w-8 h-8 bg-blue-500 flex items-center justify-center text-black font-bold">
+                01
+              </div>
+              <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
+                <div>
+                  <h3 className="text-3xl font-bold mb-2">Frontend Developer Intern</h3>
+                  <p className="text-xl text-blue-400 font-semibold">Aminarup (Remote)</p>
+                </div>
+                <span className="text-gray-400 mt-2 md:mt-0">Feb 2025 - July 2025</span>
+              </div>
+              <ul className="space-y-3 text-gray-400">
+                <li className="flex items-start gap-3">
+                  <span className="text-blue-400 mt-1 font-bold">→</span>
+                  <span>Built responsive user interfaces improving accessibility and consistency</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-blue-400 mt-1 font-bold">→</span>
+                  <span>Fixed UI issues and reduced front-end bugs through QA collaboration</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-blue-400 mt-1 font-bold">→</span>
+                  <span>Optimized frontend performance across multiple features</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="relative p-8 bg-black border border-purple-500/50 hover:border-purple-500 transition-all group">
+              <div className="absolute -top-4 -left-4 w-8 h-8 bg-purple-500 flex items-center justify-center text-black font-bold">
+                02
+              </div>
+              <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-6">
+                <div>
+                  <h3 className="text-3xl font-bold mb-2">Content & Web Intern</h3>
+                  <p className="text-xl text-purple-400 font-semibold">Flora Fountain</p>
+                </div>
+                <span className="text-gray-400 mt-2 md:mt-0">Jan - July 2025</span>
+              </div>
+              <ul className="space-y-3 text-gray-400">
+                <li className="flex items-start gap-3">
+                  <span className="text-purple-400 mt-1 font-bold">→</span>
+                  <span>Designed UI layouts in Figma and converted to dynamic features</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-purple-400 mt-1 font-bold">→</span>
+                  <span>Developed responsive WordPress pages with SEO optimization</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="text-purple-400 mt-1 font-bold">→</span>
+                  <span>Improved website ranking and user engagement</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="min-h-screen flex items-center py-20 px-6">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="text-center mb-16">
+            <span className="text-sm tracking-widest text-gray-400 uppercase">Portfolio</span>
+            <h2 className="text-5xl md:text-7xl font-black mt-4">
+              FEATURED <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">PROJECTS</span>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Project 1 */}
+            <div className="group relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 group-hover:from-blue-500/30 group-hover:to-purple-500/30 transition-all" />
+              <div className="relative p-8 bg-black/90 border border-white/10 group-hover:border-blue-500 transition-all h-full">
+                <div className="flex justify-between items-start mb-6">
+                  <div className="text-6xl font-black text-white/10">01</div>
+                  <div className="text-4xl">⚡</div>
+                </div>
+                <h3 className="text-3xl font-black mb-4">NetflixGPT</h3>
+                <p className="text-gray-400 mb-6">
+                  AI-powered movie recommendation app using Gemini 2.5 Flash. Features Firebase auth, multi-language support, and optimized performance with lazy loading.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {['React', 'Redux', 'Gemini', 'Firebase', 'Tailwind'].map((tech, i) => (
+                    <span key={i} className="px-3 py-1 bg-white/10 border border-white/20 text-sm">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-4">
+                  <a href="https://github.com/riya-mishra06" target="_blank" rel="noopener noreferrer" 
+                     className="flex items-center gap-2 text-blue-400 hover:text-blue-300">
+                    <Github size={20} /> Code
+                  </a>
+                  <a href="#" className="flex items-center gap-2 text-blue-400 hover:text-blue-300">
+                    <ExternalLink size={20} /> Live
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Project 2 */}
+            <div className="group relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-orange-500/20 group-hover:from-pink-500/30 group-hover:to-orange-500/30 transition-all" />
+              <div className="relative p-8 bg-black/90 border border-white/10 group-hover:border-pink-500 transition-all h-full">
+                <div className="flex justify-between items-start mb-6">
+                  <div className="text-6xl font-black text-white/10">02</div>
+                  <div className="text-4xl">🍕</div>
+                </div>
+                <h3 className="text-3xl font-black mb-4">Food Villa</h3>
+                <p className="text-gray-400 mb-6">
+                  Swiggy-inspired food ordering platform with live APIs. Features Redux state management, lazy loading, shimmer UI, and mobile-first design.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {['React', 'Redux Toolkit', 'Tailwind', 'REST API'].map((tech, i) => (
+                    <span key={i} className="px-3 py-1 bg-white/10 border border-white/20 text-sm">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-4">
+                  <a href="https://github.com/riya-mishra06" target="_blank" rel="noopener noreferrer" 
+                     className="flex items-center gap-2 text-pink-400 hover:text-pink-300">
+                    <Github size={20} /> Code
+                  </a>
+                  <a href="#" className="flex items-center gap-2 text-pink-400 hover:text-pink-300">
+                    <ExternalLink size={20} /> Live
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="min-h-screen flex items-center py-20 px-6 bg-white/5">
+        <div className="max-w-5xl mx-auto w-full text-center">
+          <h2 className="text-6xl md:text-8xl font-black leading-tight mb-8">
+            LET'S <span className="italic font-serif">Work</span>
+            <br />
+            <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              TOGETHER
+            </span>
+          </h2>
+          <p className="text-xl text-gray-400 mb-16 max-w-2xl mx-auto">
+            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto mb-12">
+            <a href="mailto:mriya0619@gmail.com" 
+               className="p-8 bg-black border border-white/20 hover:border-blue-500 transition-all group">
+              <Mail size={40} className="mx-auto mb-4 group-hover:text-blue-400 transition-colors" />
+              <p className="text-sm text-gray-400 mb-2">Email</p>
+              <p className="font-semibold">mriya0619@gmail.com</p>
+            </a>
+
+            <a href="tel:9979720864" 
+               className="p-8 bg-black border border-white/20 hover:border-purple-500 transition-all group">
+              <Phone size={40} className="mx-auto mb-4 group-hover:text-purple-400 transition-colors" />
+              <p className="text-sm text-gray-400 mb-2">Phone</p>
+              <p className="font-semibold">+91 9979720864</p>
+            </a>
+          </div>
+
+          <div className="flex justify-center gap-6">
+            <a href="https://github.com/riya-mishra06" target="_blank" rel="noopener noreferrer" 
+               className="w-16 h-16 border-2 border-white flex items-center justify-center hover:bg-white hover:text-black transition-all">
+              <Github size={28} />
+            </a>
+            <a href="https://linkedin.com/in/Riya-Mishra06" target="_blank" rel="noopener noreferrer" 
+               className="w-16 h-16 border-2 border-white flex items-center justify-center hover:bg-white hover:text-black transition-all">
+              <Linkedin size={28} />
+            </a>
+            <a href="mailto:mriya0619@gmail.com" 
+               className="w-16 h-16 border-2 border-white flex items-center justify-center hover:bg-white hover:text-black transition-all">
+              <Mail size={28} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 text-center text-gray-500 border-t border-white/10">
+        <p>© 2025 Riya Mishra • Frontend Developer • Built with React & Tailwind CSS</p>
+      </footer>
+    </div>
+  );
+}
